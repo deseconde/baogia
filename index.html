@@ -108,7 +108,7 @@ main .wrap{padding-top:8px;padding-bottom:64px;display:flex;flex-direction:colum
 .muted{font-size:14px;color:#5A6B6E}
 .mapbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--p);color:#fff!important;text-decoration:none;font-size:14px;font-weight:600}
 .type{--c:var(--p);--bg:var(--tbg);display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(23,38,42,.06),0 6px 18px rgba(23,38,42,.05)}
-.type.t-master{--c:#2B5C8A;--bg:#E8F0F8}
+.type.t-master{--c:#3E7A86;--bg:#E2EEF0}
 .type.t-cinema{--c:#6A4A9C;--bg:#F0EBF8}
 .type.t-suite{--c:#A4472F;--bg:#FBECE6}
 .type.t-garden{--c:#4A7A22;--bg:#EEF5E4}
@@ -126,6 +126,56 @@ main .wrap{padding-top:8px;padding-bottom:64px;display:flex;flex-direction:colum
 .room{display:flex;flex-direction:column;gap:12px;scroll-margin-top:96px}
 .rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
 .rhead h4{margin:0;font-size:22px;font-weight:700}
+.pbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:none;background:var(--p);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.pop{--g:var(--p);--gd:var(--pd);--gl:var(--tbg);width:min(560px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:none;border-radius:28px;background:#FBF8F2;color:#1F2F2B;box-shadow:0 30px 80px rgba(10,16,18,.35);overflow:auto}
+.pop[open]{animation:zoom .3s cubic-bezier(.2,.7,.2,1) both}
+.pop::backdrop{background:rgba(20,24,22,.5);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.pop .pin{position:relative;padding:30px 28px 24px}
+.pop .phd{position:relative;min-height:150px;padding-right:190px}
+.pop .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--gl);color:var(--gd);font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.pop .phd h3{margin:12px 0 8px;font-size:34px;line-height:1.15;font-weight:700;color:var(--gd)}
+.pop .phd p{margin:0;font-size:15px;line-height:1.55;color:#5A6B66}
+.pop .cat{position:absolute;top:-8px;right:-6px;width:200px;height:160px;pointer-events:none}
+.pop .x{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.85);color:#3F4F4B;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08);transition:background-color .2s,transform .15s}
+.pop .x:hover{background:#fff}.pop .x:active{transform:scale(.92)}
+.price{width:100%;margin-top:22px;border-collapse:separate;border-spacing:0;font-size:17px;font-variant-numeric:tabular-nums}
+.price th,.price td{padding:14px 18px 14px 0;text-align:right;white-space:nowrap}
+.price th:first-child,.price td:first-child{padding-left:18px;text-align:left}
+.price thead th{background:var(--gl);color:var(--gd);font-size:15px;font-weight:700}
+.price thead th:first-child{border-radius:14px 0 0 14px}.price thead th:last-child{border-radius:0 14px 14px 0}
+.price tbody td{border-bottom:1px solid #ECE6DA;font-weight:700;color:#1F2F2B}
+.price tbody tr:last-child td{border-bottom:none}
+.price tbody td:first-child{font-weight:500;color:#2F3F3B;white-space:normal}
+.price .lbl{display:flex;align-items:center;gap:14px}
+.price .lbl small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:#7A8A85}
+.price .ic{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ic.sun{background:#FDEBD3;color:#E9891B}.ic.moon{background:#E2EEF0;color:#3E7A86}.ic.star{background:#FCE4D6;color:#E0702E}.ic.clock{background:#EDE6F6;color:#8A63C2}
+.pop .pnote{display:flex;align-items:flex-start;line-height:1.55;gap:10px;margin-top:18px;padding:13px 16px;border-radius:14px;background:#F0ECE3;color:#5A6B66;font-size:14px}
+.pop .pnote svg{flex:none;margin-top:2px;color:var(--g)}
+.pop .pnote strong{color:var(--gd)}
+.pop .pft{display:flex;justify-content:flex-end;margin-top:18px}
+.pop .ok{min-height:48px;padding:0 30px;border-radius:999px;border:none;background:var(--g);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px var(--ps);transition:background-color .2s,transform .15s}
+.pop .ok:hover{background:var(--gd)}.pop .ok:active{transform:scale(.96)}
+.pop .pft.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pop .cbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;color:#fff!important;text-decoration:none;font-size:16px;font-weight:700;transition:filter .2s,transform .15s}
+.pop .cbtn:hover{filter:brightness(1.08)}.pop .cbtn:active{transform:scale(.96)}
+.pop .cbtn.call{background:var(--g);box-shadow:0 4px 12px var(--ps)}
+.pop .cbtn.zalo{background:#0068FF;box-shadow:0 4px 12px rgba(0,104,255,.28)}
+@media (max-width:600px){
+.pop{width:100%;max-width:none;max-height:92%;margin:auto 0 0;border-radius:26px 26px 0 0}
+.pop[open]{animation:up .35s cubic-bezier(.2,.7,.2,1) both}
+.pop .pin{padding:24px 16px max(18px,env(safe-area-inset-bottom))}
+.pop .phd{min-height:118px;padding-right:128px}
+.pop .phd h3{font-size:27px}.pop .phd p{font-size:14px}
+.pop .cat{width:140px;height:112px;top:0;right:-8px}
+.price{font-size:15px}
+.price th,.price td{padding:12px 10px 12px 0}.price th:first-child,.price td:first-child{padding-left:10px}
+.price thead th{font-size:13px}
+.price .lbl{gap:9px}.price .ic{width:30px;height:30px}.price .ic svg{width:15px;height:15px}
+.pop .ok{width:100%}
+.pop .cbtn{min-height:50px;font-size:15px}
+}
+@media (max-width:370px){.price .ic{display:none}}
 .kbtn{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--p);background:#fff;color:var(--p);font-size:14px;font-weight:600;cursor:pointer}
 .note{margin:0;font-size:14px;color:#5A6B6E}
 .empty{height:140px;border-radius:12px;background:var(--page);display:flex;align-items:center;justify-content:center;color:#5A6B6E;font-size:15px}
@@ -200,6 +250,36 @@ footer.about li strong{display:block;color:#17262A}
 <li><strong>Chi nhánh Trương Hoàng Thanh</strong>32/27 Trương Hoàng Thanh, Phường Bảy Hiền, TP.HCM · <a href="https://maps.app.goo.gl/WKeZAbP6gu9M6rdY8" target="_blank" rel="noopener">Xem bản đồ</a></li>
 </ul>
 </div></footer>
+<dialog class="pop" id="pop" aria-labelledby="popTitle"><div class="pin">
+<button class="x" id="popClose" aria-label="Đóng"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="phd"><span class="pill">Bảng giá</span><h3 id="popTitle"></h3><p id="popDesc"></p>
+<svg class="cat" viewBox="0 0 200 160" aria-hidden="true">
+<ellipse cx="112" cy="104" rx="84" ry="56" style="fill:var(--gl)"/>
+<path d="M150 112c6-26 22-44 40-50-4 20-16 40-40 50z" fill="#8FBF8E"/><path d="M150 112c18-14 22-30 40-50" stroke="#6FA06F" stroke-width="2" fill="none"/>
+<path d="M162 118c14-14 28-18 34-16-8 12-20 18-34 16z" fill="#A9CFA5"/>
+<path d="M46 116c-4-18 2-34 14-42 2 16-2 30-14 42z" fill="#A9CFA5"/>
+<ellipse cx="108" cy="124" rx="70" ry="16" style="fill:var(--seg)"/>
+<path d="M62 118c-10-6-12-18-2-24 8-4 14 2 10 8" stroke="#F2B27A" stroke-width="9" stroke-linecap="round" fill="none"/>
+<ellipse cx="112" cy="104" rx="48" ry="24" fill="#FFF8EE"/>
+<path d="M128 82c14 0 30 10 32 22-10-2-22-8-32-22z" fill="#F2B27A"/>
+<path d="M96 120c10 4 24 4 34 0" stroke="#E9DCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g transform="translate(76 76)">
+<path d="M-24-8l-4-26 18 14zM8-20l20-14-2 26z" fill="#FFF8EE" stroke="#E9DCC8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M-24-12l-2-16 10 9z" fill="#F7C9C0"/><path d="M14-20l12-8-1 15z" fill="#4A3F3A"/>
+<ellipse cx="0" cy="0" rx="30" ry="24" fill="#FFF8EE"/>
+<path d="M-30 0c0-14 10-24 22-24 0 10-8 18-22 24z" fill="#F2B27A"/>
+<path d="M8-24c12 2 22 12 22 22-8-2-18-10-22-22z" fill="#5A4E48"/>
+<path d="M-16 2q5 5 10 0M6 2q5 5 10 0" stroke="#4A3F3A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<ellipse cx="-17" cy="10" rx="5" ry="3" fill="#F7C9C0"/><ellipse cx="17" cy="10" rx="5" ry="3" fill="#F7C9C0"/>
+<path d="M-2 9l2 2 2-2" stroke="#C98A7E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<path d="M54 52c-6-8 4-14 8-6 4-8 14-2 8 6l-8 8z" fill="#F4B9A8" transform="translate(-34 -8)"/>
+<circle cx="30" cy="68" r="3" fill="#F4CFC4"/>
+</svg></div>
+<table class="price"><thead><tr><th>Loại giá</th><th>Ngày thường</th><th>Thứ 6, 7</th></tr></thead><tbody id="popBody"></tbody></table>
+<div class="pnote"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>Giá có thể thay đổi theo thời điểm đặt phòng.<br>Liên hệ trực tiếp qua <strong>Zalo</strong> hoặc <strong>hotline</strong> để được giá ưu đãi hơn.</span></div>
+<div class="pft" id="popFt"><button class="ok" id="popOk">Đóng</button></div>
+</div></dialog>
 <div class="lb" id="lb" role="dialog" aria-label="Xem ảnh lớn" aria-modal="true">
 <button class="nav close" id="lbClose" aria-label="Đóng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="stage"><img id="lbImg" alt=""></div>
@@ -237,6 +317,48 @@ const chips = (t) => '<span class="chips">' + String(t || '').split(/\s*[·+,]\s
 const sets = {}; D.rooms.forEach((r) => { sets[r.code] = { label: r.title, photos: r.photos }; });
 sets.KIT = { label: 'Bếp chung Trương Hoàng Thanh', photos: D.kitchen };
 let branch = 'lmx';
+// Giá phòng (đ). Cuối tuần = Thứ 6, Thứ 7.
+const PRICE_STD = [
+  ['Giá ngày', 500000, 550000, 'sun', '14h – 12h'],
+  ['Giá qua đêm', 440000, 480000, 'moon', '22h – 12h'],
+  ['Giá combo 3h', 300000, 300000, 'star'],
+  ['Giá giờ extra', 50000, 50000, 'clock']
+];
+const PIC = {
+  sun: '<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/>',
+  star: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/>',
+  clock: '<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+};
+const PRICE_MASTER = [
+  ['Giá ngày', 700000, 750000, 'sun', '14h – 12h'],
+  ['Giá qua đêm', 540000, 600000, 'moon', '22h – 12h'],
+  ['Giá combo 3h', 400000, 400000, 'star'],
+  ['Giá giờ extra', 50000, 50000, 'clock']
+];
+const PRICES = { Cozy: PRICE_STD, Leaf: PRICE_STD, Master: PRICE_MASTER, Garden: PRICE_MASTER };
+// Số liên hệ nhanh trong popup giá. Để trống thì nút tương ứng không hiện.
+const CONTACT = { hotline: '0933 267 297', zalo: '0933267297' };
+const ICALL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const IZALO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 21l3.4-1.8c1.1.3 2.3.5 3.6.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>';
+(function () {
+  const d = (x) => x.replace(/\D/g, ''), b = [];
+  if (CONTACT.hotline) b.push('<a class="cbtn call" href="tel:' + d(CONTACT.hotline) + '" aria-label="Gọi hotline ' + esc(CONTACT.hotline) + '">' + ICALL + 'Gọi hotline</a>');
+  if (CONTACT.zalo) b.push('<a class="cbtn zalo" href="https://zalo.me/' + d(CONTACT.zalo) + '" target="_blank" rel="noopener">' + IZALO + 'Chat Zalo</a>');
+  if (!b.length) return;
+  const ft = document.getElementById('popFt');
+  ft.innerHTML = b.join(''); if (b.length === 2) ft.classList.add('cta'); else ft.querySelector('a').style.flex = '1';
+})();
+const vnd = (n) => n.toLocaleString('vi-VN') + 'đ';
+const TAG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
+function openPrice(code) {
+  const r = D.rooms.find((x) => x.code === code), pop = document.getElementById('pop');
+  const t = (TY[r.branch] || []).find((x) => x.id === r.type);
+  document.getElementById('popTitle').textContent = r.title;
+  document.getElementById('popDesc').textContent = t ? t.desc.charAt(0).toUpperCase() + t.desc.slice(1) + '.' : '';
+  document.getElementById('popBody').innerHTML = PRICES[code].map((x) => '<tr><td><span class="lbl"><span class="ic ' + x[3] + '"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">' + PIC[x[3]] + '</svg></span><span>' + esc(x[0]) + (x[4] ? '<small>' + esc(x[4]) + '</small>' : '') + '</span></span></td><td>' + vnd(x[1]) + '</td><td>' + vnd(x[2]) + '</td></tr>').join('');
+  pop.showModal();
+}
 
 // Collage: 1 big photo + 4 small (5+ photos) or + 2 small (3–4 photos).
 // The last visible tile shows how many photos are left; the rest open in the lightbox.
@@ -253,6 +375,7 @@ function grid(key) {
 function room(r) {
   let h = '<section class="room anim" id="phong-' + r.code.toLowerCase() + '"><div class="rhead"><h4>' + esc(r.title) + '</h4>';
   if (r.branch === 'thth') h += '<button class="kbtn" data-k="KIT" data-i="0">Dùng bếp chung · xem ảnh bếp</button>';
+  if (PRICES[r.code]) h += '<button class="pbtn" data-p="' + r.code + '" aria-haspopup="dialog">' + TAG + 'Xem giá</button>';
   h += '</div>';
   if (r.note) h += '<p class="note">' + esc(r.note) + '</p>';
   return h + grid(r.code) + '</section>';
@@ -318,6 +441,8 @@ function open(k, i) { cur = { k, i }; show(); lb.classList.add('open'); document
 function close() { lb.classList.remove('open'); document.body.style.overflow = ''; cur = null; }
 function step(d, anim = true) { const n = sets[cur.k].photos.length; cur.i = (cur.i + d + n) % n; show(anim); }
 document.getElementById('content').addEventListener('click', (e) => {
+  const pb = e.target.closest('[data-p]');
+  if (pb) { openPrice(pb.dataset.p); return; }
   const b = e.target.closest('[data-k]'); if (b) open(b.dataset.k, +b.dataset.i);
 });
 document.getElementById('lbClose').onclick = close;
@@ -369,6 +494,10 @@ function endSwipe() {
 }
 lb.addEventListener('touchend', endSwipe);
 lb.addEventListener('touchcancel', () => { if (sx !== null && axis === 'x') { sx = null; slide(0); } else sx = null; });
+const pop = document.getElementById('pop');
+document.getElementById('popClose').onclick = () => pop.close();
+if (document.getElementById('popOk')) document.getElementById('popOk').onclick = () => pop.close();
+pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });
 render();
 </script>
 </body>
