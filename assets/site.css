@@ -108,7 +108,6 @@ main .wrap{padding-top:8px;padding-bottom:64px;display:flex;flex-direction:colum
 .pop .cbtn{min-height:50px;font-size:15px}
 }
 @media (max-width:370px){.price .ic{display:none}}
-.kbtn{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--p);background:#fff;color:var(--p);font-size:14px;font-weight:600;cursor:pointer}
 .note{margin:0;font-size:14px;color:#5A6B6E}
 .empty{height:140px;border-radius:12px;background:var(--page);display:flex;align-items:center;justify-content:center;color:#5A6B6E;font-size:15px}
 .gal{display:grid;gap:8px;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,220px)}

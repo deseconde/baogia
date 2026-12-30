@@ -119,7 +119,6 @@ function room(r) {
   // Tên phòng đã có ở nút chọn phòng hoặc trùng tên hạng thì chỉ giữ cho trình đọc màn hình.
   const dup = names || r.title === 'Phòng ' + t.name;
   let h = '<section class="room anim" id="phong-' + r.code.toLowerCase() + '"><div class="rhead"><h4' + (dup ? ' class="sr"' : '') + '>' + esc(r.title) + '</h4>' + (names ? tabs(names) : '');
-  if (r.branch === 'thth') h += '<button class="kbtn" data-k="KIT" data-i="0">Xem ảnh bếp chung</button>';
   if (PRICES[r.code]) h += '<button class="pbtn" data-p="' + r.code + '" aria-haspopup="dialog">' + TAG + 'Xem giá</button>';
   h += '</div>';
   if (r.note) h += '<p class="note">' + esc(r.note) + '</p>';
@@ -135,6 +134,7 @@ function render() {
     h += '<div class="type anim t-' + t.id + '"><div class="thead"><div class="tt"><span class="eyebrow">Hạng phòng</span><div class="trow"><h3>' + esc(t.name) + '</h3>' + chips(t.desc.split(/\s*,\s*/).map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join(', ')) + '</div></div></div>' + tr.map(room).join('') + '</div>';
   });
   h += rs.filter((r) => !(TY[b.id] || []).some((t) => t.id === r.type)).map(room).join('');
+  if (b.id === 'thth') h += '<div class="type anim"><div class="thead"><div class="tt"><span class="eyebrow">Tiện ích chung</span><div class="trow"><h3>Bếp chung</h3>' + chips('Bếp từ, Tủ lạnh lớn, Máy giặt') + '</div></div></div><section class="room">' + grid('KIT') + '</section></div>';
   document.getElementById('content').innerHTML = h + '</div>';
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--p').trim();
   const first = document.querySelector('#content img');
