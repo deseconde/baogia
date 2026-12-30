@@ -51,6 +51,7 @@ main .wrap{padding-top:8px;padding-bottom:64px;display:flex;flex-direction:colum
 .thead .chips{gap:8px}
 .thead .chip{background:#fff;color:var(--c);line-height:1.2}
 .type .room{padding:20px 22px}
+.gbox{display:flex;flex-direction:column;gap:12px}
 .kit{display:flex;align-items:center;gap:14px;width:100%;padding:8px 14px 8px 8px;border:none;border-radius:12px;background:var(--bg);color:#17262A;font:inherit;text-align:left;cursor:pointer}
 .kit img{flex:none;width:88px;height:64px;object-fit:cover;border-radius:8px;background:var(--ph)}
 .kit[data-k=BAL] img{object-position:50% 92%}
