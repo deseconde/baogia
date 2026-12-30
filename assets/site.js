@@ -111,18 +111,19 @@ const SPLIT = {
 D.rooms.forEach((r) => Object.entries(SPLIT[r.code] || {}).forEach(([name, dirs]) => {
   sets[name] = { label: 'Phòng ' + name, photos: dirs.flatMap((d) => r.photos.filter((p) => p.src.split('/')[2] === d)) };
 }));
-function gallery(code) {
-  if (!SPLIT[code]) return grid(code);
-  const names = Object.keys(SPLIT[code]);
-  return '<div class="seg" role="group" aria-label="Chọn phòng để xem ảnh">' + names.map((n, i) => '<button data-room="' + n + '" aria-pressed="' + (i === 0) + '">' + n + '</button>').join('') + '</div><div>' + grid(names[0]) + '</div>';
+function tabs(names) {
+  return '<div class="seg" role="group" aria-label="Chọn phòng để xem ảnh">' + names.map((n, i) => '<button data-room="' + n + '" aria-pressed="' + (i === 0) + '">' + n + '</button>').join('') + '</div>';
 }
 function room(r) {
-  let h = '<section class="room anim" id="phong-' + r.code.toLowerCase() + '"><div class="rhead"><h4>' + esc(r.title) + '</h4>';
-  if (r.branch === 'thth') h += '<button class="kbtn" data-k="KIT" data-i="0">Dùng bếp chung · xem ảnh bếp</button>';
+  const names = SPLIT[r.code] && Object.keys(SPLIT[r.code]), t = TY[r.branch].find((x) => x.id === r.type);
+  // Tên phòng đã có ở nút chọn phòng hoặc trùng tên hạng thì chỉ giữ cho trình đọc màn hình.
+  const dup = names || r.title === 'Phòng ' + t.name;
+  let h = '<section class="room anim" id="phong-' + r.code.toLowerCase() + '"><div class="rhead"><h4' + (dup ? ' class="sr"' : '') + '>' + esc(r.title) + '</h4>' + (names ? tabs(names) : '');
+  if (r.branch === 'thth') h += '<button class="kbtn" data-k="KIT" data-i="0">Xem ảnh bếp chung</button>';
   if (PRICES[r.code]) h += '<button class="pbtn" data-p="' + r.code + '" aria-haspopup="dialog">' + TAG + 'Xem giá</button>';
   h += '</div>';
   if (r.note) h += '<p class="note">' + esc(r.note) + '</p>';
-  return h + gallery(r.code) + '</section>';
+  return h + '<div class="gbox">' + grid(names ? names[0] : r.code) + '</div></section>';
 }
 function render() {
   const b = BR.find((x) => x.id === branch);
@@ -181,7 +182,7 @@ document.getElementById('content').addEventListener('click', (e) => {
   const rb = e.target.closest('[data-room]');
   if (rb) {
     rb.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === rb));
-    rb.parentNode.nextElementSibling.innerHTML = grid(rb.dataset.room);
+    rb.closest('.room').querySelector('.gbox').innerHTML = grid(rb.dataset.room);
     return;
   }
   const pb = e.target.closest('[data-p]');

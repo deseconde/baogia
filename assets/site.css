@@ -56,7 +56,7 @@ main .wrap{padding-top:8px;padding-bottom:64px;display:flex;flex-direction:colum
 .chips{display:inline-flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--pd);font-size:14px;font-weight:700}
 .room{display:flex;flex-direction:column;gap:12px;scroll-margin-top:96px}
-.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .rhead h4{margin:0;font-size:22px;font-weight:700}
 .pbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:none;background:var(--p);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
 .pop{--g:var(--p);--gd:var(--pd);--gl:var(--tbg);width:min(560px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:none;border-radius:28px;background:#FBF8F2;color:#1F2F2B;box-shadow:0 30px 80px rgba(10,16,18,.35);overflow:auto}
@@ -142,6 +142,7 @@ main .wrap{padding-top:8px;padding-bottom:64px;display:flex;flex-direction:colum
 .wrap{padding:0 14px}
 .logo .de{font-size:28px}.logo .sm{font-size:9px}
 .seg{width:100%;overflow:visible}
+.rhead .seg{width:auto;flex:1 1 auto}
 .seg button{flex:1 1 0;min-width:0;min-height:46px;padding:6px 10px;font-size:14px;line-height:1.25;justify-content:center;text-align:center;gap:6px}
 .seg button .n{flex-shrink:0;padding:2px 7px;font-size:12px}
 .bname h2{font-size:26px}.thead h3{font-size:22px}.rhead h4{font-size:20px}
