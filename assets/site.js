@@ -114,6 +114,7 @@ D.rooms.forEach((r) => Object.entries(SPLIT[r.code] || {}).forEach(([name, dirs]
 function tabs(names) {
   return '<div class="seg" role="group" aria-label="Chọn phòng để xem ảnh">' + names.map((n, i) => '<button data-room="' + n + '" aria-pressed="' + (i === 0) + '">' + n + '</button>').join('') + '</div>';
 }
+const KITCHEN = '<button class="kit" data-k="KIT" data-i="0"><img src="' + D.kitchen[0].thumb + '" alt=""><span><b>Bếp chung</b><small>Bếp từ, tủ lạnh lớn, máy giặt</small></span><span class="go">Xem ' + D.kitchen.length + ' ảnh</span></button>';
 function room(r) {
   const names = SPLIT[r.code] && Object.keys(SPLIT[r.code]), t = TY[r.branch].find((x) => x.id === r.type);
   // Tên phòng đã có ở nút chọn phòng hoặc trùng tên hạng thì chỉ giữ cho trình đọc màn hình.
@@ -122,13 +123,12 @@ function room(r) {
   if (PRICES[r.code]) h += '<button class="pbtn" data-p="' + r.code + '" aria-haspopup="dialog">' + TAG + 'Xem giá</button>';
   h += '</div>';
   if (r.note) h += '<p class="note">' + esc(r.note) + '</p>';
-  return h + '<div class="gbox">' + grid(names ? names[0] : r.code) + '</div></section>';
+  return h + '<div class="gbox">' + grid(names ? names[0] : r.code) + '</div>' + (r.branch === 'thth' ? KITCHEN : '') + '</section>';
 }
 function render() {
   const b = BR.find((x) => x.id === branch);
   const rs = D.rooms.filter((r) => r.branch === b.id);
   let h = '<div class="branch"><div class="bhead anim"><span class="eyebrow">Chi nhánh</span><div class="bname"><h2>' + esc(b.name) + '</h2>' + (b.isNew ? '<span class="newb">Chi nhánh mới</span>' : '') + '</div><div class="binfo"><span class="addr">' + PIN + esc(b.address) + '</span><span class="muted">' + new Set(rs.map((r) => r.type)).size + ' hạng phòng</span><a class="mapbtn" href="' + b.map + '" target="_blank" rel="noopener">' + PIN + 'Mở Google Maps</a></div><div class="perks"><span class="lbl">' + GIFT + 'Miễn phí toàn bộ</span><span>' + esc(PERKS) + '</span></div></div>';
-  if (b.id === 'thth') h += '<button class="kit anim" data-k="KIT" data-i="0"><img src="' + D.kitchen[0].thumb + '" alt=""><span><b>Bếp chung</b><small>Bếp từ, tủ lạnh lớn, máy giặt</small></span><span class="go">Xem ' + D.kitchen.length + ' ảnh</span></button>';
   (TY[b.id] || []).forEach((t) => {
     const tr = rs.filter((r) => r.type === t.id);
     if (!tr.length) return;
