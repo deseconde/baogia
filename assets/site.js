@@ -53,23 +53,23 @@ const PRICE_580 = [
   ['Giá combo 2h', 270000, 270000, 'star'],
   ['Giá giờ extra', 50000, 50000, 'clock']
 ];
-const PRICE_680 = [
-  ['Giá ngày', 680000, 730000, 'sun', '14h – 12h'],
-  ['Giá ngày ngắn', 540000, 580000, 'dusk', '14h – 22h'],
-  ['Giá qua đêm', 540000, 580000, 'moon', '22h – 12h'],
-  ['Giá combo 3h', 380000, 380000, 'star'],
-  ['Giá combo 2h', 320000, 320000, 'star'],
+const PRICE_640 = [
+  ['Giá ngày', 640000, 680000, 'sun', '14h – 12h'],
+  ['Giá ngày ngắn', 520000, 540000, 'dusk', '14h – 22h'],
+  ['Giá qua đêm', 520000, 540000, 'moon', '22h – 12h'],
+  ['Giá combo 3h', 360000, 360000, 'star'],
+  ['Giá combo 2h', 300000, 300000, 'star'],
   ['Giá giờ extra', 50000, 50000, 'clock']
 ];
-const PRICE_800 = [
-  ['Giá ngày', 800000, 850000, 'sun', '14h – 12h'],
-  ['Giá ngày ngắn', 600000, 650000, 'dusk', '14h – 22h'],
-  ['Giá qua đêm', 600000, 650000, 'moon', '22h – 12h'],
-  ['Giá combo 3h', 450000, 450000, 'star'],
-  ['Giá combo 2h', 380000, 380000, 'star'],
+const PRICE_740 = [
+  ['Giá ngày', 740000, 760000, 'sun', '14h – 12h'],
+  ['Giá ngày ngắn', 560000, 580000, 'dusk', '14h – 22h'],
+  ['Giá qua đêm', 560000, 580000, 'moon', '22h – 12h'],
+  ['Giá combo 3h', 400000, 400000, 'star'],
+  ['Giá combo 2h', 340000, 340000, 'star'],
   ['Giá giờ extra', 50000, 50000, 'clock']
 ];
-const PRICES = { 'LMX-Cozy': PRICE_580, 'LMX-Suite': PRICE_680, B02: PRICE_800, Cozy: PRICE_500, Moon: PRICE_680, Garden: PRICE_680 };
+const PRICES = { 'LMX-Cozy': PRICE_580, 'LMX-Suite': PRICE_640, B02: PRICE_740, Cozy: PRICE_500, Moon: PRICE_640, Garden: PRICE_640 };
 // Số liên hệ nhanh trong popup giá. Để trống thì nút tương ứng không hiện.
 const CONTACT = { hotline: '0933 267 297', zalo: '0933267297' };
 const ICALL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
