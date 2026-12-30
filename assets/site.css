@@ -53,6 +53,7 @@ main .wrap{padding-top:8px;padding-bottom:64px;display:flex;flex-direction:colum
 .type .room{padding:20px 22px}
 .kit{display:flex;align-items:center;gap:14px;width:100%;padding:8px 14px 8px 8px;border:none;border-radius:12px;background:var(--bg);color:#17262A;font:inherit;text-align:left;cursor:pointer}
 .kit img{flex:none;width:88px;height:64px;object-fit:cover;border-radius:8px;background:var(--ph)}
+.kit[data-k=BAL] img{object-position:50% 92%}
 .kit b,.kit small{display:block}.kit b{font-size:16px}.kit small{font-size:14px;line-height:1.4;color:#3F5653}
 .kit .go{margin-left:auto;flex:none;color:var(--c);font-size:14px;font-weight:600}
 .type .seg{--p:var(--c);--ps:transparent;--seg:var(--bg)}
