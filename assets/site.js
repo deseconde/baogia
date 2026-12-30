@@ -128,16 +128,16 @@ function render() {
   const b = BR.find((x) => x.id === branch);
   const rs = D.rooms.filter((r) => r.branch === b.id);
   let h = '<div class="branch"><div class="bhead anim"><span class="eyebrow">Chi nhánh</span><div class="bname"><h2>' + esc(b.name) + '</h2>' + (b.isNew ? '<span class="newb">Chi nhánh mới</span>' : '') + '</div><div class="binfo"><span class="addr">' + PIN + esc(b.address) + '</span><span class="muted">' + new Set(rs.map((r) => r.type)).size + ' hạng phòng</span><a class="mapbtn" href="' + b.map + '" target="_blank" rel="noopener">' + PIN + 'Mở Google Maps</a></div><div class="perks"><span class="lbl">' + GIFT + 'Miễn phí toàn bộ</span><span>' + esc(PERKS) + '</span></div></div>';
+  if (b.id === 'thth') h += '<button class="kit anim" data-k="KIT" data-i="0"><img src="' + D.kitchen[0].thumb + '" alt=""><span><b>Bếp chung</b><small>Bếp từ, tủ lạnh lớn, máy giặt</small></span><span class="go">Xem ' + D.kitchen.length + ' ảnh</span></button>';
   (TY[b.id] || []).forEach((t) => {
     const tr = rs.filter((r) => r.type === t.id);
     if (!tr.length) return;
     h += '<div class="type anim t-' + t.id + '"><div class="thead"><div class="tt"><span class="eyebrow">Hạng phòng</span><div class="trow"><h3>' + esc(t.name) + '</h3>' + chips(t.desc.split(/\s*,\s*/).map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join(', ')) + '</div></div></div>' + tr.map(room).join('') + '</div>';
   });
   h += rs.filter((r) => !(TY[b.id] || []).some((t) => t.id === r.type)).map(room).join('');
-  if (b.id === 'thth') h += '<div class="type anim"><div class="thead"><div class="tt"><span class="eyebrow">Tiện ích chung</span><div class="trow"><h3>Bếp chung</h3>' + chips('Bếp từ, Tủ lạnh lớn, Máy giặt') + '</div></div></div><section class="room">' + grid('KIT') + '</section></div>';
   document.getElementById('content').innerHTML = h + '</div>';
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--p').trim();
-  const first = document.querySelector('#content img');
+  const first = document.querySelector('#content .ph img');
   if (first) { first.loading = 'eager'; first.fetchPriority = 'high'; }
 }
 
